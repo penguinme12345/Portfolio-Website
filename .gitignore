@@ -3,3 +3,7 @@ dist/
 .vercel/
 *.log
 npm-debug.log*
+
+# local tooling caches and QA output
+.npm-cache-codex/
+.ui-review/
