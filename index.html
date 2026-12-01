@@ -7,307 +7,280 @@
       name="description"
       content="Jay Patel is a third-year Mechanical Engineering student at Toronto Metropolitan University working across solutions engineering, data, and product."
     />
-    <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0a0c10" />
     <title>Jay Patel</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%235b5bd6'/><text x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='white'>JP</text></svg>" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230a0c10'/><circle cx='32' cy='32' r='18' fill='none' stroke='%23f0b46c' stroke-width='3'/><circle cx='32' cy='32' r='9' fill='none' stroke='%23f0b46c' stroke-width='3'/></svg>" />
     <link rel="preload" href="/assets/fonts/Figtree-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <script>
-      document.documentElement.classList.add("js");
-      try {
-        const t = localStorage.getItem("theme");
-        if (t) document.documentElement.dataset.theme = t;
-      } catch (e) {}
-    </script>
+    <script>document.documentElement.classList.add("js");</script>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="glow" aria-hidden="true"></div>
 
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="wordmark" href="#top" aria-label="Jay Patel, back to top"><span>JP</span></a>
-        <nav aria-label="Sections">
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
+    <!-- Atmosphere: animated topographic contours, grain and vignette -->
+    <canvas class="topo" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div class="layout">
+      <!-- Sidebar (sticky on desktop, top bar on mobile) -->
+      <aside class="side">
+        <a class="name" href="#top">jay patel</a>
+        <p class="coords" aria-label="Toronto, Ontario">43.6577° N, 79.3788° W</p>
+
+        <nav class="index" aria-label="Sections">
+          <a href="#top"><span>00</span>intro</a>
+          <a href="#experience"><span>01</span>experience</a>
+          <a href="#projects"><span>02</span>projects</a>
+          <a href="#about"><span>03</span>education</a>
+          <a href="#contact"><span>04</span>contact</a>
         </nav>
-        <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
-          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
-        </button>
-      </div>
-    </header>
 
-    <main id="main">
-      <!-- Hero -->
-      <section id="top" class="hero wrap">
-        <p class="eyebrow reveal"><span class="pulse" aria-hidden="true"></span>Incoming at CIBC · Jan 2027</p>
-        <h1 class="reveal">Jay Patel</h1>
-        <p class="hero-role reveal">
-          Engineering student working in
-          <span class="rotator" aria-live="polite"><span class="rotator-word">solutions engineering</span></span>
-        </p>
-        <p class="lead reveal">
-          Third-year Mechanical Engineering at Toronto Metropolitan University. I turn messy business problems
-          into working tools: dashboards people actually use, automations that remove manual work, and apps
-          built on real data.
-        </p>
-        <div class="hero-actions reveal">
-          <a class="btn btn-primary" href="/assets/documents/Jay-Patel-Resume.pdf" target="_blank" rel="noreferrer">
-            View resume
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </a>
-          <a class="btn" href="#contact">Get in touch</a>
-          <div class="socials">
-            <a href="https://www.linkedin.com/in/jaypatel190/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.65V21h-4V9.75Z"/></svg>
-            </a>
-            <a href="https://github.com/penguinme12345" target="_blank" rel="noreferrer" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-            </a>
-            <a href="mailto:jay.patell.2131@gmail.com" aria-label="Email">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
-            </a>
+        <ul class="side-links">
+          <li><a href="/assets/documents/Jay-Patel-Resume.pdf" target="_blank" rel="noreferrer">resume</a></li>
+          <li><a href="https://www.linkedin.com/in/jaypatel190/" target="_blank" rel="noreferrer">linkedin</a></li>
+          <li><a href="https://github.com/penguinme12345" target="_blank" rel="noreferrer">github</a></li>
+          <li><a href="mailto:jay.patell.2131@gmail.com">email</a></li>
+        </ul>
+
+        <p class="clock" aria-hidden="true"><span class="dot"></span>toronto <time id="clock">--:--</time></p>
+      </aside>
+
+      <main id="main">
+        <!-- Intro -->
+        <section id="top" class="intro">
+          <p class="label reveal">mechanical engineering · tmu · class of 2028</p>
+          <h1 class="reveal">
+            I build tools that turn messy problems into
+            <em class="rotator"><span class="rotator-word">clear dashboards.</span></em>
+          </h1>
+          <p class="lead reveal">
+            Hey, I'm Jay. I'm a third-year Mechanical Engineering student at Toronto Metropolitan University,
+            working across solutions engineering, data and product. Right now I'm a Data Analyst at TMU HR,
+            and I'm joining CIBC in January 2027.
+          </p>
+          <ul class="mobile-links reveal">
+            <li><a href="/assets/documents/Jay-Patel-Resume.pdf" target="_blank" rel="noreferrer">resume</a></li>
+            <li><a href="https://www.linkedin.com/in/jaypatel190/" target="_blank" rel="noreferrer">linkedin</a></li>
+            <li><a href="https://github.com/penguinme12345" target="_blank" rel="noreferrer">github</a></li>
+            <li><a href="mailto:jay.patell.2131@gmail.com">email</a></li>
+          </ul>
+
+          <dl class="stats reveal">
+            <div><dd><span data-count="50">50</span>+</dd><dt>enterprise clients supported</dt></div>
+            <div><dd><span data-count="15">15</span>+</dd><dt>staff using my dashboards</dt></div>
+            <div><dd>~<span data-count="20">20</span>%</dd><dt>fewer repeat tickets</dt></div>
+            <div><dd><span data-count="2.5" data-decimals="1">2.5</span>x</dd><dt>course union site traffic</dt></div>
+          </dl>
+        </section>
+
+        <!-- Experience -->
+        <section id="experience" aria-labelledby="experience-title">
+          <h2 id="experience-title" class="reveal"><span>01</span>experience</h2>
+          <p class="hint reveal">click a role to open it.</p>
+
+          <div class="roles">
+            <details class="role reveal" open>
+              <summary>
+                <span class="when">jan 2027 – apr 2027</span>
+                <span class="what">Global Security Operations Analyst <span class="org">CIBC</span></span>
+                <span class="tag">incoming</span>
+              </summary>
+              <div class="role-body">
+                <ul>
+                  <li>Technical point of contact for Corporate Security, scoping requirements and building Power Automate, MS Forms and SharePoint workflows that log, route and follow up on every request automatically, replacing email-based tracking.</li>
+                  <li>Building and presenting Power BI dashboards that turn GSOC incident trends into recommendations for leadership.</li>
+                  <li>Working with IT, facilities and vendors to integrate new tools into existing systems and track vendor SLAs and KPIs.</li>
+                </ul>
+                <p class="stack">Power Automate · Power BI · SharePoint · MS Forms</p>
+              </div>
+            </details>
+
+            <details class="role reveal">
+              <summary>
+                <span class="when">sep 2026 – now</span>
+                <span class="what">Data Analyst <span class="org">TMU Human Resources</span></span>
+                <span class="tag tag-live">current</span>
+              </summary>
+              <div class="role-body">
+                <ul>
+                  <li>Saw HR leaders making staffing decisions from stale, hand-built Excel reports. Built a proof of concept in one week, then scaled it into 3 Power BI dashboards now used by 15+ HR staff to track headcount, turnover and hiring each week.</li>
+                  <li>Run discovery with HR stakeholders to turn business questions into documented requirements and SQL reports.</li>
+                  <li>Automated 4 recurring reports, saving about 6 hours a month, and validated 10 SQL queries against PeopleSoft HCM, catching 20+ data errors before they reached leadership.</li>
+                </ul>
+                <p class="stack">SQL · Power BI · Excel · Oracle PeopleSoft HCM</p>
+              </div>
+            </details>
+
+            <details class="role reveal">
+              <summary>
+                <span class="when">may 2026 – sep 2026</span>
+                <span class="what">Solutions Engineering Intern <span class="org">TriMech</span></span>
+              </summary>
+              <div class="role-body">
+                <ul>
+                  <li>Technical resource for 50+ enterprise clients, debugging SOLIDWORKS PDM workflow, permission, metadata and versioning issues in live client environments with client IT teams.</li>
+                  <li>Configured access, workflow states and metadata to fit PDM into each client's on-premises, SQL Server-backed setup.</li>
+                  <li>Found the top 5 recurring issues and wrote resolution guides that cut repeat tickets by about 20%.</li>
+                  <li>Shared client pain points with the account team, who used them to pitch PDM training to 3 clients.</li>
+                </ul>
+                <p class="stack">SOLIDWORKS PDM · SQL Server · Salesforce</p>
+              </div>
+            </details>
+
+            <details class="role reveal">
+              <summary>
+                <span class="when">sep 2026 – now</span>
+                <span class="what">Website Product Lead <span class="org">Engineering Course Union</span></span>
+                <span class="tag tag-live">current</span>
+              </summary>
+              <div class="role-body">
+                <ul>
+                  <li>Surveyed 120 students and found most couldn't find events or course resources, then pitched a redesign to 6 executives.</li>
+                  <li>Built a 10-feature roadmap ranked by student need, impact and effort, and led 2 student developers to ship 5 features, including an events calendar.</li>
+                  <li>Grew visitors 2.5x to 1,000+ a month and event sign-ups by 30%, using site analytics to decide what to build next.</li>
+                </ul>
+                <p class="stack">Product discovery · Roadmapping · Analytics</p>
+              </div>
+            </details>
+
+            <details class="role reveal">
+              <summary>
+                <span class="when">jun 2024 – sep 2024</span>
+                <span class="what">Software Development Intern <span class="org">STEMOne</span></span>
+              </summary>
+              <div class="role-body">
+                <ul>
+                  <li>Turned stakeholder change requests into reusable front-end components for site navigation and layout.</li>
+                  <li>Reproduced user-reported cross-browser bugs and tested fixes before deployment, shipping through Git pull requests.</li>
+                </ul>
+                <p class="stack">Front-end · Git · Cross-browser testing</p>
+              </div>
+            </details>
           </div>
-        </div>
+        </section>
 
-        <dl class="stats reveal">
-          <div><dt>Enterprise clients supported</dt><dd><span data-count="50">50</span>+</dd></div>
-          <div><dt>Staff using my dashboards</dt><dd><span data-count="15">15</span>+</dd></div>
-          <div><dt>Repeat tickets cut</dt><dd>~<span data-count="20">20</span>%</dd></div>
-          <div><dt>Course union site traffic</dt><dd><span data-count="2.5" data-decimals="1">2.5</span>x</dd></div>
-        </dl>
-      </section>
+        <!-- Projects -->
+        <section id="projects" aria-labelledby="projects-title">
+          <h2 id="projects-title" class="reveal"><span>02</span>projects</h2>
 
-      <!-- Experience -->
-      <section id="experience" class="section wrap" aria-labelledby="experience-title">
-        <div class="section-head reveal">
-          <p class="kicker">01</p>
-          <h2 id="experience-title">Experience</h2>
-        </div>
-
-        <div class="exp reveal">
-          <div class="exp-tabs" role="tablist" aria-label="Roles">
-            <button role="tab" id="tab-cibc" aria-controls="panel-cibc" aria-selected="true">CIBC</button>
-            <button role="tab" id="tab-tmu" aria-controls="panel-tmu" aria-selected="false" tabindex="-1">TMU HR</button>
-            <button role="tab" id="tab-trimech" aria-controls="panel-trimech" aria-selected="false" tabindex="-1">TriMech</button>
-            <button role="tab" id="tab-ecu" aria-controls="panel-ecu" aria-selected="false" tabindex="-1">Course Union</button>
-            <button role="tab" id="tab-stemone" aria-controls="panel-stemone" aria-selected="false" tabindex="-1">STEMOne</button>
+          <div class="filters reveal" role="group" aria-label="Filter projects">
+            <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">all</button>
+            <button type="button" class="filter" data-filter="data" aria-pressed="false">data &amp; ml</button>
+            <button type="button" class="filter" data-filter="automation" aria-pressed="false">automation</button>
+            <button type="button" class="filter" data-filter="web" aria-pressed="false">web apps</button>
           </div>
 
-          <div class="exp-panels">
-            <article role="tabpanel" id="panel-cibc" aria-labelledby="tab-cibc" class="exp-panel">
-              <header>
-                <h3>Global Security Operations Analyst <span class="at">@ CIBC</span></h3>
-                <p class="meta"><span class="badge">Incoming</span> Jan 2027 – Apr 2027</p>
-              </header>
-              <ul>
-                <li>Technical point of contact for Corporate Security, scoping requirements and building Power Automate, MS Forms and SharePoint workflows that log, route and follow up on every request automatically, replacing email-based tracking.</li>
-                <li>Building and presenting Power BI dashboards that turn GSOC incident trends into recommendations for leadership.</li>
-                <li>Working with IT, facilities and vendors to integrate new tools into existing systems and track vendor SLAs and KPIs.</li>
-              </ul>
-              <ul class="chips"><li>Power Automate</li><li>Power BI</li><li>SharePoint</li><li>MS Forms</li><li>Stakeholder engagement</li></ul>
-            </article>
+          <ol class="projects">
+            <li class="project reveal" data-tags="automation data">
+              <div class="p-head">
+                <h3>AP Invoice Automation &amp; Reconciliation</h3>
+                <span class="metric">94% extraction accuracy</span>
+              </div>
+              <p>An end-to-end procure-to-pay workflow. It pulls vendor invoice PDFs from Google Drive, uses LangChain to extract fields into validated records, runs SQL three-way matching against POs and receipts, and routes exceptions to Jira. It flagged all 20 seeded exceptions across 120 invoices and auto-matched 98% of clean ones.</p>
+              <p class="stack">Python · LangChain · PostgreSQL · n8n · Jira · Looker Studio</p>
+              <p class="p-links"><a href="https://github.com/penguinme12345/AP-Invoice-Automation-Reconciliation" target="_blank" rel="noreferrer">source</a></p>
+            </li>
 
-            <article role="tabpanel" id="panel-tmu" aria-labelledby="tab-tmu" class="exp-panel" hidden>
-              <header>
-                <h3>Data Analyst <span class="at">@ TMU Human Resources</span></h3>
-                <p class="meta"><span class="badge badge-live">Current</span> Sep 2026 – Present</p>
-              </header>
-              <ul>
-                <li>Saw HR leaders making staffing decisions from stale, hand-built Excel reports. Built a proof of concept in one week, then scaled it into 3 Power BI dashboards now used by 15+ HR staff to track headcount, turnover and hiring each week.</li>
-                <li>Run discovery with HR stakeholders to turn business questions into documented requirements and SQL reports.</li>
-                <li>Automated 4 recurring reports, saving about 6 hours a month, and validated 10 SQL queries against PeopleSoft HCM, catching 20+ data errors before they reached leadership.</li>
-              </ul>
-              <ul class="chips"><li>SQL</li><li>Power BI</li><li>Excel</li><li>Oracle PeopleSoft HCM</li></ul>
-            </article>
+            <li class="project reveal" data-tags="web data">
+              <div class="p-head">
+                <h3>Multi-Leg FX Routing Tool</h3>
+                <span class="metric">6 providers, live rates</span>
+              </div>
+              <p>A web app for anyone sending money abroad. It pulls live fiat and stablecoin rates, compares 6 simulated providers, and ranks the top 3 routes (up to 3 legs) by what actually arrives after fees, with a $100 to $100,000 sensitivity view, outage simulation and provider health checks.</p>
+              <p class="stack">Next.js · TypeScript · React · Recharts · Vitest</p>
+              <p class="p-links">
+                <a href="https://multi-leg-fx-routing-ecru.vercel.app/" target="_blank" rel="noreferrer">live demo</a>
+                <a href="https://github.com/penguinme12345/Multi-Leg-FX-Routing" target="_blank" rel="noreferrer">source</a>
+              </p>
+            </li>
 
-            <article role="tabpanel" id="panel-trimech" aria-labelledby="tab-trimech" class="exp-panel" hidden>
-              <header>
-                <h3>Solutions Engineering Intern <span class="at">@ TriMech</span></h3>
-                <p class="meta">May 2026 – Sep 2026</p>
-              </header>
-              <ul>
-                <li>Technical resource for 50+ enterprise clients, debugging SOLIDWORKS PDM workflow, permission, metadata and versioning issues in live client environments with client IT teams.</li>
-                <li>Configured access, workflow states and metadata to fit PDM into each client's on-premises, SQL Server-backed setup.</li>
-                <li>Found the top 5 recurring issues and wrote resolution guides that cut repeat tickets by about 20%.</li>
-                <li>Shared client pain points with the account team, who used them to pitch PDM training to 3 clients.</li>
-              </ul>
-              <ul class="chips"><li>SOLIDWORKS PDM</li><li>SQL Server</li><li>Salesforce</li><li>Troubleshooting</li></ul>
-            </article>
+            <li class="project reveal" data-tags="data">
+              <div class="p-head">
+                <h3>Subscription Payment Recovery A/B Test</h3>
+                <span class="metric">+3.7pp recovery lift</span>
+              </div>
+              <p>A pre-registered A/B test of smart vs. fixed retry timing on 50,000 simulated failed payments, with a power analysis, guardrail metrics and SRM checks. Built on a dbt and DuckDB pipeline with 7 governed metrics, and delivered as a Streamlit dashboard and decision memo.</p>
+              <p class="stack">Python · SQL · dbt · DuckDB · statsmodels · Streamlit</p>
+              <p class="p-links"><a href="https://github.com/penguinme12345/payment-retry-experiment" target="_blank" rel="noreferrer">source</a></p>
+            </li>
 
-            <article role="tabpanel" id="panel-ecu" aria-labelledby="tab-ecu" class="exp-panel" hidden>
-              <header>
-                <h3>Website Product Lead <span class="at">@ Engineering Course Union</span></h3>
-                <p class="meta"><span class="badge badge-live">Current</span> Sep 2026 – Present</p>
-              </header>
-              <ul>
-                <li>Surveyed 120 students and found most couldn't find events or course resources, then pitched a redesign to 6 executives.</li>
-                <li>Built a 10-feature roadmap ranked by student need, impact and effort, and led 2 student developers to ship 5 features, including an events calendar.</li>
-                <li>Grew visitors 2.5x to 1,000+ a month and event sign-ups by 30%, using site analytics to decide what to build next.</li>
-              </ul>
-              <ul class="chips"><li>Product discovery</li><li>Roadmapping</li><li>Prioritization</li><li>Analytics</li></ul>
-            </article>
+            <li class="project reveal" data-tags="data web">
+              <div class="p-head">
+                <h3>League of Legends Analytics Platform</h3>
+                <span class="metric">0.78 ROC-AUC</span>
+              </div>
+              <p>Players get endless stats but no next step. This app turns up to 500 Riot API matches per player into the top 3 personalized tips per game, using LightGBM models trained on chronological splits to avoid leakage. Tested with 5+ players over about 100 matches.</p>
+              <p class="stack">Python · LightGBM · FastAPI · Electron</p>
+              <p class="p-links"><a href="https://github.com/penguinme12345/lol-stat-tracker" target="_blank" rel="noreferrer">source</a></p>
+            </li>
 
-            <article role="tabpanel" id="panel-stemone" aria-labelledby="tab-stemone" class="exp-panel" hidden>
-              <header>
-                <h3>Software Development Intern <span class="at">@ STEMOne</span></h3>
-                <p class="meta">Jun 2024 – Sep 2024</p>
-              </header>
-              <ul>
-                <li>Turned stakeholder change requests into reusable front-end components for site navigation and layout.</li>
-                <li>Reproduced user-reported cross-browser bugs and tested fixes before deployment, shipping through Git pull requests.</li>
-              </ul>
-              <ul class="chips"><li>Front-end</li><li>Git</li><li>Cross-browser testing</li></ul>
-            </article>
-          </div>
-        </div>
-      </section>
+            <li class="project reveal" data-tags="data">
+              <div class="p-head">
+                <h3>Civilization Simulator</h3>
+              </div>
+              <p>A seeded, agent-based simulation of civilizations expanding, fighting and collapsing, with live Pygame rendering and a headless batch mode that logs runs for analysis.</p>
+              <p class="stack">Python · Pygame · NumPy</p>
+              <p class="p-links"><a href="https://github.com/penguinme12345/civilization-machine-learning-simulator" target="_blank" rel="noreferrer">source</a></p>
+            </li>
 
-      <!-- Projects -->
-      <section id="projects" class="section wrap" aria-labelledby="projects-title">
-        <div class="section-head reveal">
-          <p class="kicker">02</p>
-          <h2 id="projects-title">Projects</h2>
-        </div>
+            <li class="project reveal" data-tags="web">
+              <div class="p-head">
+                <h3>Personal Finance Tracker</h3>
+              </div>
+              <p>A browser-only budget dashboard for income, expenses, category budgets and monthly cashflow, with CSV and JSON export.</p>
+              <p class="stack">JavaScript · HTML · CSS</p>
+              <p class="p-links">
+                <a href="/apps/personal-finance-tracker/index.html">live demo</a>
+                <a href="https://github.com/penguinme12345/Personal-Finance-Tracker" target="_blank" rel="noreferrer">source</a>
+              </p>
+            </li>
+          </ol>
+        </section>
 
-        <div class="filters reveal" role="group" aria-label="Filter projects">
-          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="filter" data-filter="data" aria-pressed="false">Data &amp; ML</button>
-          <button type="button" class="filter" data-filter="automation" aria-pressed="false">Automation</button>
-          <button type="button" class="filter" data-filter="web" aria-pressed="false">Web apps</button>
-        </div>
+        <!-- Education & skills -->
+        <section id="about" aria-labelledby="about-title">
+          <h2 id="about-title" class="reveal"><span>03</span>education &amp; skills</h2>
 
-        <div class="projects">
-          <article class="card reveal" data-tags="automation data">
-            <div class="card-top">
-              <h3>AP Invoice Automation &amp; Reconciliation</h3>
-              <p class="metric">94% extraction accuracy</p>
-            </div>
-            <p>An end-to-end procure-to-pay workflow. It pulls vendor invoice PDFs from Google Drive, uses LangChain to extract fields into validated records, runs SQL three-way matching against POs and receipts, and routes exceptions to Jira. It flagged all 20 seeded exceptions across 120 invoices and auto-matched 98% of clean ones.</p>
-            <ul class="chips"><li>Python</li><li>LangChain</li><li>PostgreSQL</li><li>n8n</li><li>Jira</li><li>Looker Studio</li></ul>
-            <p class="card-links">
-              <a href="https://github.com/penguinme12345/AP-Invoice-Automation-Reconciliation" target="_blank" rel="noreferrer">Source ↗</a>
-            </p>
-          </article>
-
-          <article class="card reveal" data-tags="web data">
-            <div class="card-top">
-              <h3>Multi-Leg FX Routing Tool</h3>
-              <p class="metric">6 providers compared live</p>
-            </div>
-            <p>A web app for anyone sending money abroad. It pulls live fiat and stablecoin rates, compares 6 simulated providers, and ranks the top 3 routes (up to 3 legs) by what actually arrives after fees, with a $100 to $100,000 sensitivity view, outage simulation and provider health checks.</p>
-            <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>React</li><li>Recharts</li><li>Vitest</li></ul>
-            <p class="card-links">
-              <a href="https://multi-leg-fx-routing-ecru.vercel.app/" target="_blank" rel="noreferrer">Live demo ↗</a>
-              <a href="https://github.com/penguinme12345/Multi-Leg-FX-Routing" target="_blank" rel="noreferrer">Source ↗</a>
-            </p>
-          </article>
-
-          <article class="card reveal" data-tags="data">
-            <div class="card-top">
-              <h3>Subscription Payment Recovery A/B Test</h3>
-              <p class="metric">+3.7pp recovery lift</p>
-            </div>
-            <p>A pre-registered A/B test of smart vs. fixed retry timing on 50,000 simulated failed payments, with a power analysis, guardrail metrics and SRM checks. Built on a dbt and DuckDB pipeline with 7 governed metrics, and delivered as a Streamlit dashboard and decision memo.</p>
-            <ul class="chips"><li>Python</li><li>SQL</li><li>dbt</li><li>DuckDB</li><li>statsmodels</li><li>Streamlit</li></ul>
-            <p class="card-links">
-              <a href="https://github.com/penguinme12345/payment-retry-experiment" target="_blank" rel="noreferrer">Source ↗</a>
-            </p>
-          </article>
-
-          <article class="card reveal" data-tags="data web">
-            <div class="card-top">
-              <h3>League of Legends Analytics Platform</h3>
-              <p class="metric">0.78 ROC-AUC</p>
-            </div>
-            <p>Players get endless stats but no next step. This app turns up to 500 Riot API matches per player into the top 3 personalized tips per game, using LightGBM models trained on chronological splits to avoid leakage. Tested with 5+ players over about 100 matches.</p>
-            <ul class="chips"><li>Python</li><li>LightGBM</li><li>FastAPI</li><li>Electron</li></ul>
-            <p class="card-links">
-              <a href="https://github.com/penguinme12345/lol-stat-tracker" target="_blank" rel="noreferrer">Source ↗</a>
-            </p>
-          </article>
-
-          <article class="card card-small reveal" data-tags="data">
-            <div class="card-top">
-              <h3>Civilization Simulator</h3>
-            </div>
-            <p>A seeded, agent-based simulation of civilizations expanding, fighting and collapsing, with live Pygame rendering and a headless batch mode that logs runs for analysis.</p>
-            <ul class="chips"><li>Python</li><li>Pygame</li><li>NumPy</li></ul>
-            <p class="card-links">
-              <a href="https://github.com/penguinme12345/civilization-machine-learning-simulator" target="_blank" rel="noreferrer">Source ↗</a>
-            </p>
-          </article>
-
-          <article class="card card-small reveal" data-tags="web">
-            <div class="card-top">
-              <h3>Personal Finance Tracker</h3>
-            </div>
-            <p>A browser-only budget dashboard for income, expenses, category budgets and monthly cashflow, with CSV and JSON export.</p>
-            <ul class="chips"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
-            <p class="card-links">
-              <a href="/apps/personal-finance-tracker/index.html">Live demo ↗</a>
-              <a href="https://github.com/penguinme12345/Personal-Finance-Tracker" target="_blank" rel="noreferrer">Source ↗</a>
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <!-- About: education, skills, certifications -->
-      <section id="about" class="section wrap" aria-labelledby="about-title">
-        <div class="section-head reveal">
-          <p class="kicker">03</p>
-          <h2 id="about-title">Education &amp; skills</h2>
-        </div>
-
-        <div class="about-grid">
-          <div class="panel reveal">
+          <div class="edu reveal">
+            <p class="when">expected may 2028</p>
             <h3>Toronto Metropolitan University</h3>
-            <p class="meta">Bachelor of Engineering, Mechanical Engineering · Expected May 2028</p>
-            <p class="muted">Currently in third year, working part time as a Data Analyst for TMU Human Resources and leading the Engineering Course Union website.</p>
-            <h4>Certifications</h4>
-            <ul class="plain">
-              <li>Microsoft Azure Fundamentals (AZ-900)</li>
-              <li>Microsoft Azure AI Fundamentals (AI-901)</li>
-            </ul>
+            <p class="muted">Bachelor of Engineering, Mechanical Engineering. Third year.</p>
+            <p class="stack">Microsoft Azure Fundamentals (AZ-900) · Azure AI Fundamentals (AI-901)</p>
           </div>
 
-          <div class="panel reveal">
-            <dl class="skills">
-              <div><dt>Languages</dt><dd><ul class="chips"><li>Python</li><li>SQL</li><li>TypeScript</li><li>JavaScript</li></ul></dd></div>
-              <div><dt>Data</dt><dd><ul class="chips"><li>Pandas</li><li>Power BI</li><li>PostgreSQL</li><li>SQL Server</li><li>dbt</li><li>LightGBM</li></ul></dd></div>
-              <div><dt>Automation &amp; AI</dt><dd><ul class="chips"><li>LangChain</li><li>n8n</li><li>Power Automate</li><li>Jira Automation</li><li>Claude Code</li></ul></dd></div>
-              <div><dt>Web</dt><dd><ul class="chips"><li>React</li><li>Next.js</li><li>FastAPI</li><li>Vercel</li></ul></dd></div>
-              <div><dt>Client delivery</dt><dd><ul class="chips"><li>Requirements</li><li>Prototyping</li><li>Demos</li><li>Documentation</li></ul></dd></div>
-            </dl>
-          </div>
-        </div>
-      </section>
+          <dl class="skills reveal">
+            <div><dt>languages</dt><dd>Python, SQL, TypeScript, JavaScript</dd></div>
+            <div><dt>data</dt><dd>Pandas, Power BI, PostgreSQL, SQL Server, dbt, LightGBM</dd></div>
+            <div><dt>automation &amp; ai</dt><dd>LangChain, n8n, Power Automate, Jira Automation, Claude Code</dd></div>
+            <div><dt>web</dt><dd>React, Next.js, FastAPI, Vercel</dd></div>
+            <div><dt>client delivery</dt><dd>Requirements, prototyping, demos, documentation</dd></div>
+          </dl>
+        </section>
 
-      <!-- Contact -->
-      <section id="contact" class="section wrap" aria-labelledby="contact-title">
-        <div class="contact reveal">
-          <h2 id="contact-title">Let's talk.</h2>
-          <p class="muted">I'm open to internships and new-grad roles in solutions engineering, data, product and fintech. Email is the fastest way to reach me.</p>
-          <div class="contact-actions">
+        <!-- Contact -->
+        <section id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title" class="reveal"><span>04</span>contact</h2>
+          <p class="big reveal">
+            Open to internships and new-grad roles in solutions engineering, data, product and fintech.
+            Would love to chat.
+          </p>
+          <div class="contact-row reveal">
             <button class="email-copy" type="button" data-email="jay.patell.2131@gmail.com">
               <span class="email-text">jay.patell.2131@gmail.com</span>
-              <span class="copy-label" aria-live="polite">Copy</span>
+              <span class="copy-label" aria-live="polite">copy</span>
             </button>
-            <a class="btn" href="https://www.linkedin.com/in/jaypatel190/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            <a class="btn" href="/assets/documents/Jay-Patel-Resume.pdf" target="_blank" rel="noreferrer">Resume ↗</a>
+            <a class="ghost" href="https://www.linkedin.com/in/jaypatel190/" target="_blank" rel="noreferrer">linkedin</a>
+            <a class="ghost" href="/assets/documents/Jay-Patel-Resume.pdf" target="_blank" rel="noreferrer">resume</a>
           </div>
-        </div>
-      </section>
-    </main>
+        </section>
 
-    <footer class="wrap site-footer">
-      <p>© <span id="year">2026</span> Jay Patel · Toronto, ON</p>
-      <a href="#top">Back to top ↑</a>
-    </footer>
+        <footer class="foot">
+          <p>© <span id="year">2026</span> jay patel</p>
+          <p class="muted">the lines behind this page are a live contour map. move your cursor through them.</p>
+        </footer>
+      </main>
+    </div>
 
     <script type="module" src="/main.js"></script>
   </body>
